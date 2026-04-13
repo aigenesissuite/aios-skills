@@ -1,0 +1,128 @@
+{
+  "fallback": "chat",
+  "confidence_thresholds": {
+    "auto_execute": 0.8,
+    "confirm_intent": 0.5,
+    "ignore": 0.0
+  },
+  "rules": [
+    {
+      "id": "weather",
+      "skill": "weather",
+      "priority": 50,
+      "min_confidence": 0.5,
+      "triggers": {
+        "keywords": ["weather", "forecast", "temperature", "rain", "sunny"],
+        "patterns": ["weather (?:in|for|at) (?P<location>.+)"]
+      }
+    },
+    {
+      "id": "calendar",
+      "skill": "calendar",
+      "priority": 30,
+      "min_confidence": 0.5,
+      "triggers": {
+        "keywords": ["schedule", "calendar", "meeting", "appointment", "free", "availability"],
+        "patterns": [
+          "schedule (?:a|an) (?P<event_type>\\w+) (?:for|on|at) (?P<when>.+)",
+          "am i free (?:on|at) (?P<when>.+)"
+        ]
+      }
+    },
+    {
+      "id": "image_create",
+      "skill": "media",
+      "priority": 20,
+      "min_confidence": 0.6,
+      "triggers": {
+        "keywords": ["generate", "create", "make", "draw", "design", "image", "photo", "picture"],
+        "patterns": [
+          "(?:generate|create|make|draw) (?:an? )?(?:image|photo|picture|design) (?:of|about|showing) (?P<subject>.+)"
+        ]
+      }
+    },
+    {
+      "id": "video_create",
+      "skill": "media",
+      "priority": 20,
+      "min_confidence": 0.6,
+      "triggers": {
+        "keywords": ["video", "animate", "reel", "clip"],
+        "patterns": [
+          "(?:make|create|generate) (?:a )?(?:video|reel|clip) (?:of|about|from) (?P<subject>.+)"
+        ]
+      }
+    },
+    {
+      "id": "email",
+      "skill": "email",
+      "priority": 40,
+      "min_confidence": 0.5,
+      "triggers": {
+        "keywords": ["email", "inbox", "send", "reply", "draft"],
+        "patterns": [
+          "(?:send|draft|reply to) (?:an? )?email (?:to )?(?P<recipient>.+)"
+        ]
+      }
+    },
+    {
+      "id": "carousel",
+      "skill": "carousel",
+      "priority": 25,
+      "min_confidence": 0.6,
+      "triggers": {
+        "keywords": ["carousel", "slides", "swipe", "deck"],
+        "patterns": [
+          "(?:create|make|build) (?:a )?carousel (?:about|on|for) (?P<topic>.+)"
+        ]
+      }
+    },
+    {
+      "id": "website",
+      "skill": "web",
+      "priority": 25,
+      "min_confidence": 0.6,
+      "triggers": {
+        "keywords": ["website", "landing page", "web page", "site"],
+        "patterns": [
+          "(?:build|create|make) (?:a |me a )?(?:website|landing page|site) (?:for|about) (?P<subject>.+)"
+        ]
+      }
+    },
+    {
+      "id": "voice_note",
+      "skill": "voice",
+      "priority": 35,
+      "min_confidence": 0.6,
+      "triggers": {
+        "keywords": ["voice note", "voice memo", "say this", "record"],
+        "patterns": []
+      }
+    },
+    {
+      "id": "phone_call",
+      "skill": "voice",
+      "priority": 30,
+      "min_confidence": 0.7,
+      "triggers": {
+        "keywords": ["call", "phone", "dial", "ring"],
+        "patterns": [
+          "call (?P<target>.+)",
+          "phone (?P<target>.+)"
+        ]
+      }
+    },
+    {
+      "id": "social_post",
+      "skill": "social",
+      "priority": 30,
+      "min_confidence": 0.5,
+      "triggers": {
+        "keywords": ["post", "instagram", "linkedin", "twitter", "schedule post"],
+        "patterns": [
+          "post (?:to|on) (?P<platform>instagram|linkedin|twitter|ig|li)"
+        ]
+      }
+    }
+  ]
+}
